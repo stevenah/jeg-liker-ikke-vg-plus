@@ -4,10 +4,6 @@
     "version": "1.0.0",
     "description": "Skjuler VG+ artikler fra VG.no",
     "permissions": [],
-    "host_permissions": [
-        "https://www.vg.no/*",
-        "https://vg.no/*"
-    ],
     "content_scripts": [
         {
             "matches": [
