@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get version from manifest
+        id: version
+        run: |
+          VERSION=$(jq -r '.version' manifest.json)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Create extension zip
+        run: |
+          zip -r jeg-liker-ikke-vg-pluss-${{ steps.version.outputs.version }}.zip \
+            manifest.json \
+            content.js \
+            styles.css \
+            icons/ \
+            LICENSE \
+            README.md
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Release v${{ steps.version.outputs.version }}
+          files: jeg-liker-ikke-vg-pluss-${{ steps.version.outputs.version }}.zip
+          generate_release_notes: false
