@@ -35,10 +35,6 @@
         }
       }
     });
-
-    if (removedCount > 0) {
-      console.log(`VG+ Fjerner: Fjernet ${removedCount} elementer`);
-    }
   }
 
   function init() {
@@ -72,6 +68,4 @@
   } else {
     document.addEventListener("DOMContentLoaded", startObserver);
   }
-
-  console.log("VG+ Fjerner: Aktivert");
 })();
